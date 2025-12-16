@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.IO;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -45,14 +46,19 @@ namespace KosárlabdaWpf
 
     public partial class MainWindow : Window
     {
+        List<Jatekos> jatekosok= new List<Jatekos>();
         public MainWindow()
         {
             InitializeComponent();
+            string[] sorok=File.ReadAllLines("Jatekosok.txt");
+            foreach (string s in sorok.Skip(1)) { 
+                jatekosok.Add(new Jatekos(s));
+            }
         }
 
         private void osszesjatekos(object sender, RoutedEventArgs e)
         {
-
+            dataGrid.ItemsSource = jatekosok;
         }
     }
 }
